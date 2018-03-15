@@ -37,7 +37,7 @@ POST payload fields
   password:   string
 ```
 
-## [GET] /vehicle/:regnumber
+## [GET] /vehicle/:regnumber/
 
 :warning: This endpoint changes depending on your user type.
 
