@@ -1,3 +1,19 @@
+Type | Endpoint | User
+-----|----------|-----
+GET  | [/](https://github.com/chinatsu/nct-backend/wiki/Endpoints#get-) | Public
+POST | [/login/](https://github.com/chinatsu/nct-backend/wiki/Endpoints#post-login) | Public
+GET  | [/vehicle/:regnumber/](https://github.com/chinatsu/nct-backend/wiki/Endpoints#get-vehicleregnumber) | Public
+GET  | [/admin/appointments/](https://github.com/chinatsu/nct-backend/wiki/Endpoints#get-adminappointments) | Administrator
+GET  | [/admin/appointment/:id/](https://github.com/chinatsu/nct-backend/wiki/Endpoints#get-adminappointmentid) | Administrator
+POST | [/admin/appointment/:id/](https://github.com/chinatsu/nct-backend/wiki/Endpoints#post-adminappointmentid) | Administrator
+DELETE | [/admin/appointment/:id/](https://github.com/chinatsu/nct-backend/wiki/Endpoints#delete-adminappointmentid) | Administrator
+POST | [/admin/new/appointment/](https://github.com/chinatsu/nct-backend/wiki/Endpoints#post-adminnewappointment) | Administrator
+POST | [/admin/new/mechanic/](https://github.com/chinatsu/nct-backend/wiki/Endpoints#post-adminnewmechanic) | Administrator
+GET | [/mechanic/appointments/](https://github.com/chinatsu/nct-backend/wiki/Endpoints#get-mechanicappointments) | Mechanic
+GET | [/mechanic/test/:regnumber/](https://github.com/chinatsu/nct-backend/wiki/Endpoints#get-mechanictestregnumber) | Mechanic
+POST | [/mechanic/test/:regnumber/](https://github.com/chinatsu/nct-backend/wiki/Endpoints#post-mechanictestregnumber) | Mechanic
+
+
 # Public endpoints
 
 ## [GET] /
