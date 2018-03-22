@@ -1,22 +1,22 @@
 Type | Endpoint | User
 -----|----------|-----
-GET  | [/](https://github.com/chinatsu/nct-backend/wiki/Endpoints#get-) | Public
-POST | [/login/](https://github.com/chinatsu/nct-backend/wiki/Endpoints#post-login) | Public
-GET  | [/vehicle/:regnumber/](https://github.com/chinatsu/nct-backend/wiki/Endpoints#get-vehicleregnumber) | Public
-GET  | [/admin/appointments/](https://github.com/chinatsu/nct-backend/wiki/Endpoints#get-adminappointments) | Administrator
-GET  | [/admin/appointment/:id/](https://github.com/chinatsu/nct-backend/wiki/Endpoints#get-adminappointmentid) | Administrator
-POST | [/admin/appointment/:id/](https://github.com/chinatsu/nct-backend/wiki/Endpoints#post-adminappointmentid) | Administrator
-DELETE | [/admin/appointment/:id/](https://github.com/chinatsu/nct-backend/wiki/Endpoints#delete-adminappointmentid) | Administrator
-POST | [/admin/new/appointment/](https://github.com/chinatsu/nct-backend/wiki/Endpoints#post-adminnewappointment) | Administrator
-POST | [/admin/new/mechanic/](https://github.com/chinatsu/nct-backend/wiki/Endpoints#post-adminnewmechanic) | Administrator
-GET | [/mechanic/appointments/](https://github.com/chinatsu/nct-backend/wiki/Endpoints#get-mechanicappointments) | Mechanic
-GET | [/mechanic/test/:regnumber/](https://github.com/chinatsu/nct-backend/wiki/Endpoints#get-mechanictestregnumber) | Mechanic
-POST | [/mechanic/test/:regnumber/](https://github.com/chinatsu/nct-backend/wiki/Endpoints#post-mechanictestregnumber) | Mechanic
+GET  | [/api/](https://github.com/chinatsu/nct-backend/wiki/Endpoints#get-) | Public
+POST | [/api/login/](https://github.com/chinatsu/nct-backend/wiki/Endpoints#post-login) | Public
+GET  | [/api/vehicle/:regnumber/](https://github.com/chinatsu/nct-backend/wiki/Endpoints#get-vehicleregnumber) | Public
+GET  | [/api/admin/appointments/](https://github.com/chinatsu/nct-backend/wiki/Endpoints#get-adminappointments) | Administrator
+GET  | [/api/admin/appointment/:id/](https://github.com/chinatsu/nct-backend/wiki/Endpoints#get-adminappointmentid) | Administrator
+POST | [/api/admin/appointment/:id/](https://github.com/chinatsu/nct-backend/wiki/Endpoints#post-adminappointmentid) | Administrator
+DELETE | [/api/admin/appointment/:id/](https://github.com/chinatsu/nct-backend/wiki/Endpoints#delete-adminappointmentid) | Administrator
+POST | [/api/admin/new/appointment/](https://github.com/chinatsu/nct-backend/wiki/Endpoints#post-adminnewappointment) | Administrator
+POST | [/api/admin/new/mechanic/](https://github.com/chinatsu/nct-backend/wiki/Endpoints#post-adminnewmechanic) | Administrator
+GET | [/api/mechanic/appointments/](https://github.com/chinatsu/nct-backend/wiki/Endpoints#get-mechanicappointments) | Mechanic
+GET | [/api/mechanic/test/:regnumber/](https://github.com/chinatsu/nct-backend/wiki/Endpoints#get-mechanictestregnumber) | Mechanic
+POST | [/api/mechanic/test/:regnumber/](https://github.com/chinatsu/nct-backend/wiki/Endpoints#post-mechanictestregnumber) | Mechanic
 
 
 # Public endpoints
 
-## [GET] /
+## [GET] /api/
 
 :warning: This endpoint changes depending on your user type.
 
@@ -26,7 +26,142 @@ This endpoint lists all the endpoints currently available to the user.
 The expected behaviour is that the response changes depending on whether the user is logged in or not,
 as well as what kind of user they are logged in as.
 
-## [POST] /login/
+### Example
+
+#### Unauthenticated
+
+```
+{
+  "available_endpoints": [
+    {
+      "desc": "Fetches an array of available endpoints", 
+      "method": "GET", 
+      "uri": "/api/"
+    }, 
+    {
+      "desc": "Sets a cookie to authenticate the user as logged in", 
+      "method": "POST", 
+      "uri": "/api/login/"
+    }, 
+    {
+      "desc": "Fetches information about the vehicle with the specified regnumber", 
+      "method": "GET", 
+      "uri": "/api/vehicle/:regnumber/"
+    }
+  ], 
+  "docs": "https://github.com/eazye-dit/nct-backend/wiki/Endpoints", 
+  "status": 200
+}
+```
+
+#### Administrator
+
+```json
+{
+  "available_endpoints": [
+    {
+      "desc": "Fetches an array of available endpoints", 
+      "method": "GET", 
+      "uri": "/api/"
+    }, 
+    {
+      "desc": "Sets a cookie to authenticate the user as logged in", 
+      "method": "POST", 
+      "uri": "/api/login/"
+    }, 
+    {
+      "desc": "Fetches information about the vehicle with the specified regnumber", 
+      "method": "GET", 
+      "uri": "/api/vehicle/:regnumber/"
+    }, 
+    {
+      "desc": "Logs the user out", 
+      "method": "GET", 
+      "uri": "/logout/"
+    }, 
+    {
+      "desc": "Returns an array of appointments, sorted by date, from the current date", 
+      "method": "GET", 
+      "uri": "/api/admin/appointments/"
+    }, 
+    {
+      "desc": "Returns the appointment with the associated ID", 
+      "method": "GET", 
+      "uri": "/api/admin/appointment/:id/"
+    }, 
+    {
+      "desc": "Makes changes to the appointment with the associated ID", 
+      "method": "POST", 
+      "uri": "/api/admin/appointment/:id/"
+    }, 
+    {
+      "desc": "Deletes the appointment with the associated ID", 
+      "method": "DELETE", 
+      "uri": "/api/admin/appointment/:id/"
+    }, 
+    {
+      "desc": "Adds an appointment to the database", 
+      "method": "POST", 
+      "uri": "/api/admin/new/appointment/"
+    }, 
+    {
+      "desc": "Adds a mechanic to the database", 
+      "method": "POST", 
+      "uri": "/api/admin/new/mechanic/"
+    }
+  ], 
+  "docs": "https://github.com/eazye-dit/nct-backend/wiki/Endpoints", 
+  "status": 200
+}
+```
+
+#### Mechanic
+
+```json
+{
+  "available_endpoints": [
+    {
+      "desc": "Fetches an array of available endpoints", 
+      "method": "GET", 
+      "uri": "/api/"
+    }, 
+    {
+      "desc": "Sets a cookie to authenticate the user as logged in", 
+      "method": "POST", 
+      "uri": "/api/login/"
+    }, 
+    {
+      "desc": "Fetches information about the vehicle with the specified regnumber", 
+      "method": "GET", 
+      "uri": "/api/vehicle/:regnumber/"
+    }, 
+    {
+      "desc": "Logs the user out", 
+      "method": "GET", 
+      "uri": "/logout/"
+    }, 
+    {
+      "desc": "Fetches an array of appointments assigned to the currently logged in mechanic, sorted by date, from the current date.", 
+      "method": "GET", 
+      "uri": "/api/mechanic/appointments/"
+    }, 
+    {
+      "desc": "Returns a JSON object with the appropriate tests for the vehicle with the specified regnumber.", 
+      "method": "GET", 
+      "uri": "/api/mechanic/test/:regnumber/"
+    }, 
+    {
+      "desc": "Puts a finished test to the server to store.", 
+      "method": "POST", 
+      "uri": "/api/mechanic/test/:regnumber/"
+    }
+  ], 
+  "docs": "https://github.com/eazye-dit/nct-backend/wiki/Endpoints", 
+  "status": 200
+}
+```
+
+## [POST] /api/login/
 
 > Sets a cookie to authenticate the user as logged in.
 
@@ -37,7 +172,7 @@ POST payload fields
   password:   string
 ```
 
-## [GET] /vehicle/:regnumber/
+## [GET] /api/vehicle/:regnumber/
 
 :warning: This endpoint changes depending on your user type.
 
@@ -45,7 +180,7 @@ POST payload fields
 
 ### Example
 
-> GET /vehicle/10D5454/
+> GET /api/vehicle/10D5454/
 
 #### Public
 
@@ -110,7 +245,7 @@ The mechanic's output provides all information about the vehicle.
 
 # Admin endpoints
 
-## [GET] /admin/appointments/
+## [GET] /api/admin/appointments/
 
 > Returns an array of appointments, sorted by date, from the current date.
 
@@ -133,45 +268,45 @@ Request params
 TODO: Provide return value from example
 ```
 
-## [GET] /admin/appointment/:id/
+## [GET] /api/admin/appointment/:id/
 
 > Returns the appointment with the associated ID.
 
 ### Example
 
-> GET /admin/appointment/4/
+> GET /api/admin/appointment/4/
 
 ```
 TODO: Provide return value from example
 ```
 
 
-## [POST] /admin/appointment/:id/
+## [POST] /api/admin/appointment/:id/
 
 > Makes changes to the appointment with the associated ID.
 
 ### Example
 
-> POST /admin/appointment/4/
+> POST /api/admin/appointment/4/
 
 ```
 TODO: Create request params
 ```
 
-## [DELETE] /admin/appointment/:id/
+## [DELETE] /api/admin/appointment/:id/
 
 > Deletes the appointment with the associated ID.
 
 ### Example
 
-> DELETE /admin/appointment/4/
+> DELETE /api/admin/appointment/4/
 
 ```
 Returns HTTP code 202 on success 
 Returns HTTP code 404 if the ID is not present
 ```
 
-## [POST] /admin/new/appointment/
+## [POST] /api/admin/new/appointment/
 
 > Adds an appointment to the database
 
@@ -194,14 +329,14 @@ TODO: Other fields are required here, owner name/contact info might be grabbed f
 
 ### Example
 
-> POST /admin/new/appointment?reg_number=135-D-11341&date=2018-05-17&time=14:30
+> POST /api/admin/new/appointment?reg_number=135-D-11341&date=2018-05-17&time=14:30
 
 ```
 TODO: Provide example response from example
 ```
 
 
-## [POST] /admin/new/mechanic/
+## [POST] /api/admin/new/mechanic/
 
 > Adds a mechanic to the database
 
@@ -209,7 +344,7 @@ TODO: Provide example response from example
 TODO: Add parameters and example
 ```
 
-## [GET] /mechanic/appointments/
+## [GET] /api/mechanic/appointments/
 
 > Fetches an array of appointments assigned to the currently logged in mechanic, sorted by date, from the current date.
 
@@ -224,32 +359,32 @@ Request params
 
 ### Example
 
-> GET /mechanic/appointments/?date=2018-0312&ahead=3
+> GET /api/mechanic/appointments/?date=2018-0312&ahead=3
 
 ```
 TODO: Provide return value from example
 ```
 
-## [GET] /mechanic/test/:regnumber/
+## [GET] /api/mechanic/test/:regnumber/
 
 > Returns a JSON object with the appropriate tests for the vehicle with the specified `regnumber`.
 
 ### Example
 
-> GET /mechanic/test/10D5454/
+> GET /api/mechanic/test/10D5454/
 
 ```
 TODO: Provide return value from example.
 For instance, a diesel car might have different tests than a petrol or an electric car.
 ```
 
-## [POST] /mechanic/test/:regnumber/
+## [POST] /api/mechanic/test/:regnumber/
 
 > Puts a finished test to the server to store.
 
 ### Example
 
-> POST /mechanic/test/10D5454/
+> POST /api/mechanic/test/10D5454/
 
 ```
 POST payload
